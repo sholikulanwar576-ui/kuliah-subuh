@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar halaman: bahasa, ukuran layar, judul, dan ringkasan untuk mesin pencari. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kuliah Subuh — Ruang Aman untuk Bercerita dan Tumbuh</title>
+  <meta name="description" content="Landing page Kuliah Subuh, program dukungan teman sebaya untuk mahasiswa dengan sesi pagi berisi kajian, refleksi diri, dan sarapan bersama.">
+
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+
+  <!-- File CSS Terpisah -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bilah progres baca di bagian paling atas -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header tetap di atas saat halaman digulir; href mengarah ke id section terkait. -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda Kuliah Subuh">
+        <img src="assets/logo-kuliah-subuh.svg" alt="Logo Kuliah Subuh" class="brand-logo">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <a href="#masalah" class="nav-link">Masalah</a>
+        <a href="#program" class="nav-link">Program</a>
+        <a href="#alur" class="nav-link">Alur</a>
+        <a href="#aturan" class="nav-link">Privasi</a>
+        <a href="#tim" class="nav-link">Tim</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#gabung" class="btn btn-nav-mobile">Gabung</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-header" href="#gabung">Gabung</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bagian pembuka: pesan utama, tombol aksi, dan foto ilustrasi dengan dekorasi. -->
+    <section id="beranda" class="hero">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge hero-anim" style="--delay: 0.05s">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Dukungan Teman Sebaya Mahasiswa
+          </span>
+          <h1 class="hero-title hero-anim" style="--delay: 0.15s">
+            Ruang Aman untuk <span class="highlight">Bercerita</span> dan Tumbuh
+          </h1>
+          <p class="hero-desc hero-anim" style="--delay: 0.25s">
+            Komunitas dukungan teman sebaya untuk mahasiswa, lewat sesi pagi berisi kajian, refleksi diri, dan sarapan bersama. Mulai hari dengan tenang, tumbuh bersama.
+          </p>
+          <div class="hero-cta hero-anim" style="--delay: 0.35s">
+            <a class="btn btn-primary" href="#gabung">Ikut Sesi Subuh</a>
+            <a class="btn btn-outline" href="#program">Lihat Program</a>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim-visual" style="--delay: 0.2s">
+          <div class="hero-cutout-stage">
+            <!-- Blob organik biru & aqua di belakang foto (gaya transparan tanpa kotak putih) -->
+            <svg class="hero-blob-main" viewBox="0 0 520 460" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="heroBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#89CCFF"/>
+                  <stop offset="100%" stop-color="#3F9BFF"/>
+                </linearGradient>
+              </defs>
+              <path d="M98 134C152 64 252 34 342 62C428 89 488 164 468 248C448 332 372 414 276 426C180 438 82 384 48 298C16 218 46 202 98 134Z" fill="url(#heroBlobGrad)" opacity="0.72"/>
+            </svg>
+            <span class="hero-blob-aqua" aria-hidden="true"></span>
+            <span class="hero-dot-grid" aria-hidden="true"></span>
+
+            <!-- Foto transparan tanpa kotak/background putih -->
+            <img src="assets/hero-cutout.png" alt="Pendamping sebaya Kuliah Subuh tersenyum hangat" class="hero-cutout-img">
+
+            <!-- Kartu badge melayang -->
+            <div class="hero-float-badge badge-right" aria-hidden="true">
+              <span class="float-badge-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </span>
+              <span class="float-badge-text">
+                <strong>Ruang Aman</strong>
+                <span>Mahasiswa</span>
+              </span>
+            </div>
+
+            <div class="hero-chip chip-bottom-left" aria-hidden="true">
+              <span class="chip-icon">05:00</span>
+              <span>Sesi Pagi Tenang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menjelaskan alasan program dibutuhkan; data-count dipakai untuk animasi angka statistik. -->
+    <section id="masalah" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+         
+          <h2>Kenapa Kuliah Subuh?</h2>
+          <p class="problem-intro">Ruang dukungan yang aman dapat membantu mahasiswa memulai hari dengan lebih tenang dan tahu ke mana mencari bantuan.</p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="problem-card reveal reveal-up" style="--delay: 0.08s">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+                <path d="M2.5 19v-1.2A4.8 4.8 0 0 1 7.3 13h3.4a4.8 4.8 0 0 1 4.8 4.8V19"></path>
+                <path d="M16 4.3a3 3 0 0 1 0 5.7"></path>
+                <path d="M17 13.2a4.8 4.8 0 0 1 4.5 4.6V19"></path>
+              </svg>
+            </div>
+            <h3>Stigma</h3>
+            <p class="problem-card-subtitle">Bantuan terasa sulit dijangkau</p>
+            <p>Mahasiswa bisa mengalami kecemasan, tetapi masih enggan mencari bantuan karena takut dinilai.</p>
+            <a class="problem-card-link" href="#program">Kenali program <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="problem-card reveal reveal-up" style="--delay: 0.18s">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3.5 2"></path>
+                <path d="M8 2.8 6.5 4"></path>
+                <path d="m16 2.8 1.5 1.2"></path>
+              </svg>
+            </div>
+            <h3>Rutinitas pagi</h3>
+            <p class="problem-card-subtitle">Mulai hari dengan lebih tenang</p>
+            <p>Begadang dan bangun siang dapat mengganggu rutinitas serta waktu untuk refleksi diri.</p>
+            <a class="problem-card-link" href="#alur">Lihat alur kegiatan <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="problem-card reveal reveal-up" style="--delay: 0.28s">
+            <div class="problem-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.8 8.6c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.8 2.5Z"></path>
+                <path d="M8 12h2l1.2-2.2 1.7 4.4 1.1-2.2H16"></path>
+              </svg>
+            </div>
+            <h3 class="problem-stat-number"><span class="stat-number" data-count="34.9" data-decimals="1" data-suffix="%">34,9%</span></h3>
+            <p class="problem-card-subtitle">Remaja terdampak masalah kesehatan mental</p>
+            <p>Remaja Indonesia usia 10–17 tahun dalam 12 bulan terakhir (I-NAMHS, 2022).</p>
+            <a class="problem-card-link" href="#aturan">Lihat prinsip keamanan <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memperkenalkan program utama dan tiga manfaat yang ditawarkan. -->
+    <section id="program" class="section section-blue">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+        
+          <h2>Solusi Kami</h2>
+        </div>
+
+        <div class="feature-banner reveal reveal-up" style="--delay: 0.06s">
+          <div class="feature-banner-media">
+            <img src="assets/program-circle.jpg" alt="Suasana lingkaran bercerita teman sebaya yang hangat dan suportif" loading="lazy">
+          </div>
+          <div class="feature-banner-content">
+            <span class="feature-eyebrow">Bimbingan Teman Sebaya</span>
+            <h3>Didengar Tanpa Menghakimi</h3>
+            <p>Setiap sesi dirancang santai seperti ngobrol pagi bersama teman sendiri—ada kajian ringan, ruang berbagi cerita secara sukarela, hingga pendampingan lanjutan ke mitra psikolog saat kamu butuh dukungan lebih.</p>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <!-- Tiga kartu manfaat memakai susunan ikon, judul, subjudul, deskripsi, dan tautan. -->
+          <article class="card card-solid solution-card reveal reveal-left" style="--delay: 0.08s">
+            <div class="card-icon solution-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+                <path d="M2.5 19v-1.2A4.8 4.8 0 0 1 7.3 13h3.4a4.8 4.8 0 0 1 4.8 4.8V19"></path>
+                <path d="M16 4.3a3 3 0 0 1 0 5.7"></path>
+                <path d="M17 13.2a4.8 4.8 0 0 1 4.5 4.6V19"></path>
+              </svg>
+            </div>
+            <h3>Circle suportif</h3>
+            <p class="solution-card-subtitle">Dukungan teman sebaya</p>
+            <p>Ruang berbagi cerita tanpa menghakimi, dengan rujukan ke psikolog profesional bila diperlukan.</p>
+            <a class="solution-card-link" href="#tim">Kenali tim pendamping <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card card-solid solution-card reveal reveal-up" style="--delay: 0.18s">
+            <div class="card-icon solution-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3.5 2"></path>
+                <path d="M8 2.8 6.5 4"></path>
+                <path d="m16 2.8 1.5 1.2"></path>
+              </svg>
+            </div>
+            <h3>Rutinitas pagi sehat</h3>
+            <p class="solution-card-subtitle">Kajian, refleksi, dan sarapan</p>
+            <p>Kajian ketenangan jiwa, refleksi diri, dan sarapan bersama.</p>
+            <a class="solution-card-link" href="#alur">Lihat alur kegiatan <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card card-solid solution-card reveal reveal-right" style="--delay: 0.28s">
+            <div class="card-icon solution-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Inklusif &amp; aman</h3>
+            <p class="solution-card-subtitle">Terbuka untuk seluruh mahasiswa</p>
+            <p>SOP privasi ketat serta sesi refleksi netral yang terbuka untuk seluruh mahasiswa.</p>
+            <a class="solution-card-link" href="#aturan">Lihat prinsip keamanan <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Urutan kegiatan ditampilkan sebagai timeline dari sesi sampai tindak lanjut. -->
+    <section id="alur" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+         
+          <h2>Alur Kegiatan</h2>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.08s">
+            <span class="step-badge">1</span>
+            <h3>1. Sesi pagi</h3>
+            <p>Kajian dan kelompok kecil. [Hari, jam, dan lokasi]</p>
+          </article>
+
+          <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.2s">
+            <span class="step-badge">2</span>
+            <h3>2. Konseling sebaya</h3>
+            <p>Untuk peserta yang membutuhkan.</p>
+          </article>
+
+          <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.32s">
+            <span class="step-badge">3</span>
+            <h3>3. Tindak lanjut</h3>
+            <p>Pendampingan lanjutan dan rujukan profesional bila diperlukan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merangkum tujuan, peserta sasaran, dan hasil yang ingin dicapai. -->
+    <section id="tujuan" class="section section-blue">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          
+          <h2>Untuk Siapa dan Apa Hasilnya</h2>
+          <p class="section-subtitle">
+            Nilai kami:
+            <span class="value-chip">Empati</span>
+            <span class="value-chip">Privasi</span>
+            <span class="value-chip">Inklusif</span>
+            <span class="value-chip">Konsisten</span>
+            <span class="value-chip">Kolaboratif</span>
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="card card-solid reveal reveal-zoom" style="--delay: 0.08s">
+            <h3>Tujuan</h3>
+            <p>Menyediakan ruang aman, mendorong kebiasaan pagi yang teratur, dan membantu menemukan layanan profesional.</p>
+          </article>
+
+          <article class="card card-solid reveal reveal-zoom" style="--delay: 0.18s">
+            <h3>Sasaran</h3>
+            <p>Mahasiswa yang ingin punya lingkungan suportif dan rutinitas pagi yang seimbang. Ikut secara sukarela.</p>
+          </article>
+
+          <article class="card card-solid reveal reveal-zoom" style="--delay: 0.28s">
+            <h3>Hasil yang diharapkan</h3>
+            <p>Peserta merasa didengar, saling menghargai privasi, dan tahu tempat mencari bantuan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menjelaskan prinsip privasi serta jalur bantuan profesional saat dibutuhkan. -->
+    <section id="aturan" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+        
+          <h2>Aturan Layanan &amp; Privasi</h2>
+        </div>
+
+        <div class="privacy-layout">
+          <ul class="privacy-list">
+            <li class="reveal reveal-left" style="--delay: 0.08s">Keikutsertaan sukarela. Kamu boleh tidak menjawab atau berhenti kapan saja.</li>
+            <li class="reveal reveal-left" style="--delay: 0.16s">Cerita peserta tidak disebarkan. Data hanya diakses petugas berwenang.</li>
+            <li class="reveal reveal-left" style="--delay: 0.24s">Relawan tidak memberi diagnosis, obat, atau janji masalah pasti selesai.</li>
+            <li class="reveal reveal-left" style="--delay: 0.32s">Jika butuh bantuan khusus atau segera, koordinator menghubungi pembina dan layanan profesional sesuai SOP.</li>
+          </ul>
+
+          <div class="privacy-visual reveal reveal-right" style="--delay: 0.18s">
+            <div class="photo-frame">
+              <img src="assets/pendampingan-sebaya.jpg" alt="Sesi mendengarkan sebaya secara tenang dan penuh empati" loading="lazy">
+              <div class="photo-badge">
+                <span class="photo-badge-dot" aria-hidden="true"></span>
+                <span>Privasi &amp; Empati Utama</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice-box reveal reveal-up" style="--delay: 0.38s">
+          <p>
+            <strong>Kuliah Subuh adalah dukungan teman sebaya, bukan pengganti psikolog atau tenaga kesehatan.</strong>
+            Kalau kamu sedang dalam krisis, jangan menunggu sesi: hubungi Healing119 di
+            <strong>119 ekstensi 8</strong> atau <a href="https://healing119.id" target="_blank" rel="noopener noreferrer">healing119.id</a>.
+            Dalam keadaan darurat, segera ke IGD terdekat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil tim: data-member menghubungkan setiap foto ke detail profil di script.js. -->
+    <section id="tim" class="section section-team">
+      <div class="container">
+        <div class="team-center-header reveal reveal-up">
+          
+          <h2>Penggerak Kuliah Subuh</h2>
+          <p class="team-center-subtitle">Kolaborasi mahasiswa dan mitra profesional yang siap mendengar, mendampingi, dan menjaga ruang amanmu.</p>
+        </div>
+
+        <div class="team-grid-cutout reveal reveal-up" style="--delay: 0.1s" aria-label="Daftar anggota tim Kuliah Subuh">
+          <article class="team-slide-card" data-member="anisa" role="button" tabindex="0" aria-label="Lihat profil Anisa Junia Lestari">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-anisa.png" alt="Anisa Junia Lestari" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-sky">Ketua · Juru Bicara &amp; Riset Data</span>
+              <h3>Anisa Junia Lestari</h3>
+            </div>
+          </article>
+
+          <article class="team-slide-card" data-member="sholikul" role="button" tabindex="0" aria-label="Lihat profil Sholikul Anwar">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-sholikul.png" alt="Sholikul Anwar" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-mint">Konselor · Koordinator &amp; Desainer</span>
+              <h3>Sholikul Anwar</h3>
+            </div>
+          </article>
+
+          <article class="team-slide-card" data-member="rosikhul" role="button" tabindex="0" aria-label="Lihat profil Rosikhul’ulum">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-rosikhul.png" alt="Rosikhul’ulum" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-indigo">Kemitraan &amp; Keuangan · Penyusun Isi</span>
+              <h3>Rosikhul’ulum</h3>
+            </div>
+          </article>
+
+          <article class="team-slide-card" data-member="irfanio" role="button" tabindex="0" aria-label="Lihat profil Irfanio Nizar P">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-irfanio.png" alt="Irfanio Nizar P" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-aqua">Sekretaris · Koordinator &amp; Desainer</span>
+              <h3>Irfanio Nizar P</h3>
+            </div>
+          </article>
+
+          <article class="team-slide-card" data-member="nopita" role="button" tabindex="0" aria-label="Lihat profil Nopita">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-nopita.png" alt="Nopita" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-sky">Humas &amp; Edukasi · Riset Data</span>
+              <h3>Nopita</h3>
+            </div>
+          </article>
+
+          <article class="team-slide-card slide-card-partner" data-member="psikolog" role="button" tabindex="0" aria-label="Lihat profil Mitra Psikolog">
+            <span class="slide-arrow" aria-hidden="true">↗</span>
+            <div class="slide-photo-area">
+              <img src="assets/cutout-psikolog.png" alt="Mitra Psikolog" loading="lazy">
+            </div>
+            <div class="slide-meta">
+              <span class="slide-role pill-navy">Rujukan Profesional</span>
+              <h3>Mitra Psikolog</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dialog profil; JavaScript mengisi nama, foto, peran, deskripsi, dan tag saat kartu diklik. -->
+    <div class="team-modal" id="teamModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="team-modal-backdrop" id="teamModalBackdrop"></div>
+      <div class="team-modal-card">
+        <button class="team-modal-close" id="teamModalClose" type="button" aria-label="Tutup profil">×</button>
+        <div class="team-modal-media">
+          <img id="modalPhoto" src="" alt="">
+        </div>
+        <div class="team-modal-body">
+          <span class="slide-role pill-sky" id="modalBadge">Peran</span>
+          <h3 id="modalName">Nama</h3>
+          <p class="modal-role-title" id="modalRole">Jobdesk</p>
+          <p class="modal-desc" id="modalDesc">Deskripsi peran.</p>
+          <div class="team-tags tags-compact" id="modalTags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peta jalan pelaksanaan program yang dibagi menjadi tiga fase waktu. -->
+    <section id="rencana" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+         
+          <h2>Rencana 12 Bulan</h2>
+        </div>
+
+        <div class="timeline-grid roadmap-grid">
+          <article class="card card-bordered timeline-card reveal reveal-left" style="--delay: 0.08s">
+            <span class="phase-label">Fase 1</span>
+            <h3>Bulan 1–3</h3>
+            <p>Izin kampus, rekrut relawan, susun SOP, uji coba di satu lokasi.</p>
+          </article>
+
+          <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.2s">
+            <span class="phase-label">Fase 2</span>
+            <h3>Bulan 4–6</h3>
+            <p>Kegiatan rutin, kerja sama psikolog, evaluasi berkala.</p>
+          </article>
+
+          <article class="card card-bordered timeline-card reveal reveal-right" style="--delay: 0.32s">
+            <span class="phase-label">Fase 3</span>
+            <h3>Bulan 7–12</h3>
+            <p>Perluasan ke fakultas lain jika memungkinkan, laporan hasil, pendanaan mandiri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target angka menggunakan data-* agar nilainya dapat dianimasikan oleh JavaScript. -->
+    <section id="dampak" class="section section-blue">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          
+          <h2>Target &amp; Transparansi</h2>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="card card-solid card-stat reveal reveal-zoom" style="--delay: 0.08s">
+            <h3 class="stat-number" data-prefix="Target " data-count="60" data-decimals="0" data-suffix="%">Target 60%</h3>
+            <p>Kehadiran minimal dari jumlah pendaftar.</p>
+          </article>
+
+          <article class="card card-solid card-stat reveal reveal-zoom" style="--delay: 0.18s">
+            <h3 class="stat-number" data-prefix="Target " data-count="50" data-decimals="0" data-suffix="%">Target 50%</h3>
+            <p>Peserta yang kembali setiap bulan.</p>
+          </article>
+
+          <article class="card card-solid reveal reveal-zoom" style="--delay: 0.28s">
+            <h3>Laporan terbuka</h3>
+            <p>Dana dari hibah kampus dan kemitraan CSR, dilaporkan tiap semester. Stres dipantau lewat survei anonim.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tanya jawab memakai elemen details/summary bawaan HTML agar tetap bisa dibuka tanpa JavaScript. -->
+    <section id="faq" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+         
+          <h2>Pertanyaan Umum</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal reveal-up" style="--delay: 0.06s">
+            <summary>Apakah saya harus bercerita?</summary>
+            <div class="faq-body">
+              <p>Tidak. Kamu boleh hanya mendengarkan atau berhenti kapan saja.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal reveal-up" style="--delay: 0.14s">
+            <summary>Siapa yang boleh ikut?</summary>
+            <div class="faq-body">
+              <p>Kegiatan terbuka untuk seluruh mahasiswa.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal reveal-up" style="--delay: 0.22s">
+            <summary>Apakah ini terapi psikolog?</summary>
+            <div class="faq-body">
+              <p>Bukan. Ini dukungan teman sebaya, dengan rujukan ke profesional bila diperlukan.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal reveal-up" style="--delay: 0.3s">
+            <summary>Bagaimana cara mendaftar?</summary>
+            <div class="faq-body">
+              <p>Klik tombol pendaftaran pada bagian <a href="#gabung" class="inline-link">Gabung</a> untuk membuka <strong>Google Form</strong> resmi kami. Di dalamnya kamu tinggal memilih ingin bergabung sebagai Peserta, Relawan, atau Mitra. Data otomatis masuk ke database dan diteruskan ke email Kuliah Subuh.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajakan bergabung; semua tombol data-open-form ditangani oleh JavaScript yang membuka satu Google Form. -->
+    <section id="gabung" class="section section-cta">
+      <div class="cta-shapes" aria-hidden="true">
+        <span class="cta-circle cta-circle-1"></span>
+        <span class="cta-circle cta-circle-2"></span>
+      </div>
+
+      <div class="container cta-inner">
+        <div class="cta-text reveal reveal-left">
+          
+          <h2>Kita Semua Punya Peran</h2>
+          <p class="cta-subtitle">Bergabung sebagai relawan, peserta, atau mitra pendukung.</p>
+
+          <div class="cta-photo-card">
+            <img src="assets/komunitas-gabung.jpg" alt="Tim dan relawan mahasiswa Kuliah Subuh menyambut dengan hangat" loading="lazy">
+          </div>
+
+          <div class="cta-buttons">
+            <button class="btn btn-light" type="button" data-open-form>Jadi Peserta</button>
+            <button class="btn btn-light" type="button" data-open-form>Jadi Relawan</button>
+            <button class="btn btn-light" type="button" data-open-form>Jadi Mitra</button>
+          </div>
+        </div>
+
+        <div id="daftar" class="signup-form reveal reveal-right" style="--delay: 0.15s">
+          <h3>Formulir Pendaftaran</h3>
+          <p class="form-lead">Cukup <strong>satu Google Form</strong> untuk semua peran. Kamu bebas memilih bergabung sebagai <strong>Peserta</strong>, <strong>Relawan</strong>, atau <strong>Mitra</strong> langsung di dalam formulir.</p>
+
+          <div class="single-form-roles" aria-label="Pilihan peran yang tersedia di dalam Google Form">
+            <div class="single-role-item">
+              <strong>Peserta</strong>
+              <span>Ikut sesi pagi &amp; ruang berbagi cerita</span>
+            </div>
+            <div class="single-role-item">
+              <strong>Relawan</strong>
+              <span>Dampingi teman sebaya &amp; bantu kegiatan</span>
+            </div>
+            <div class="single-role-item">
+              <strong>Mitra</strong>
+              <span>Kolaborasi kampus, CSR, atau psikolog</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="daftarFormBtn" type="button" data-open-form>Buka Google Form Pendaftaran ↗</button>
+          <p class="form-footnote">Data anda tersimpan aman di database kami &amp; diteruskan otomatis ke email Kuliah Subuh.</p>
+
+          <!-- Kotak ini tersembunyi awalnya dan hanya dipakai jika tautan formulir belum siap. -->
+          <div id="hasil" class="result-box" hidden aria-live="polite">
+            <p id="pesan" class="result-message"></p>
+            <p id="resultNote" class="result-note"></p>
+            <div class="result-actions">
+              <a class="btn btn-primary" id="bukaForm" href="#daftar" target="_blank" rel="noopener noreferrer">Buka Google Form</a>
+              <a class="btn btn-outline" id="kirimEmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kuliahsubuh11%40gmail.com" target="_blank" rel="noopener noreferrer">Kirim Email Manual</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer berisi identitas, tautan navigasi, media sosial, kontak, dan bantuan darurat. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Kolom 1: Brand & Tentang -->
+        <div class="footer-col footer-col-brand reveal reveal-up" style="--delay: 0.05s">
+          <a href="#beranda" class="footer-logo-chip" aria-label="Kembali ke beranda Kuliah Subuh">
+            <img src="assets/logo-kuliah-subuh.svg" alt="Kuliah Subuh" class="footer-logo">
+          </a>
+          <p class="footer-desc">
+            Ruang aman dukungan teman sebaya untuk mahasiswa—mulai pagi dengan tenang, didengar tanpa menghakimi, dan tumbuh bersama.
+          </p>
+          <p class="footer-motto">Empati · Privasi · Inklusif · Konsisten · Kolaboratif</p>
+          <div class="footer-socials" aria-label="Media sosial Kuliah Subuh">
+            <a href="https://instagram.com/kuliahsubuh.fest" data-social="instagram" class="social-pill social-ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram Kuliah Subuh" title="Instagram Kuliah Subuh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@ruangamanuntukbercerita?_r=1&_t=ZS-9CbOEHYgCAw" data-social="tiktok" class="social-pill social-tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok Kuliah Subuh" title="TikTok Kuliah Subuh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3 15.27 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.33V8.76a8.28 8.28 0 0 0 4.79 1.52V6.82a4.85 4.85 0 0 1-.88-.13Z"/>
+              </svg>
+              <span>TikTok</span>
+            </a>
+
+            <a href="https://wa.me/628573273" data-social="whatsapp" class="social-pill social-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kuliah Subuh" title="WhatsApp Kuliah Subuh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.95L.06 24l6.33-1.66a11.85 11.85 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.89a11.8 11.8 0 0 0-3.43-8.41ZM12.06 21.77h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.23c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kuliahsubuh11%40gmail.com" data-social="email" class="social-pill social-email" target="_blank" rel="noopener noreferrer" aria-label="Email Kuliah Subuh" title="Email Kuliah Subuh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Navigasi -->
+        <div class="footer-col reveal reveal-up" style="--delay: 0.14s">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#masalah">Kenapa Kuliah Subuh</a></li>
+            <li><a href="#program">Program &amp; Solusi</a></li>
+            <li><a href="#alur">Alur Kegiatan</a></li>
+            <li><a href="#tim">Tim Kami</a></li>
+            <li><a href="#faq">Pertanyaan Umum</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Informasi -->
+        <div class="footer-col reveal reveal-up" style="--delay: 0.22s">
+          <h4>Informasi</h4>
+          <ul class="footer-links">
+            <li><a href="#tujuan">Tujuan &amp; Sasaran</a></li>
+            <li><a href="#aturan">Aturan &amp; Privasi</a></li>
+            <li><a href="#rencana">Rencana 12 Bulan</a></li>
+            <li><a href="#dampak">Target &amp; Transparansi</a></li>
+            <li><a href="#gabung">Daftar Peserta / Relawan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Kontak & Bantuan Krisis -->
+        <div class="footer-col reveal reveal-up" style="--delay: 0.3s">
+          <h4>Kontak &amp; Bantuan</h4>
+          <ul class="footer-contact">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kuliahsubuh11%40gmail.com" target="_blank" rel="noopener noreferrer">kuliahsubuh11@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Sesi Rutin</span>
+              <span>[Hari, jam, dan lokasi]</span>
+            </li>
+          </ul>
+
+          <div class="footer-helpline">
+            <p class="helpline-title">Butuh bantuan segera?</p>
+            <p class="helpline-text">
+              Hubungi <strong>Healing119</strong> di <strong>119 ext. 8</strong> atau
+              <a href="https://healing119.id" target="_blank" rel="noopener noreferrer">healing119.id</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Kuliah Subuh. Seluruh hak cipta dilindungi.</p>
+        <p class="footer-disclaimer">Dukungan teman sebaya, bukan pengganti psikolog atau tenaga kesehatan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript menampilkan tombol ini setelah halaman digulir cukup jauh. -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <!-- defer menjalankan script setelah HTML selesai dibaca, tanpa menghambat pemuatan halaman. -->
+  <script src="script.js" defer></script>
+</body>
+</html>

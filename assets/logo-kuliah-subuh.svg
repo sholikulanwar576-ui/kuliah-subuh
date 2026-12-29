@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 112" width="280" height="112" role="img" aria-label="Kuliah Subuh - Ruang Aman">
+  <defs>
+    <linearGradient id="dawnGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0360D9"/>
+      <stop offset="100%" stop-color="#4A9BFF"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ikon Lengkung Fajar & Buku -->
+  <g transform="translate(8, 13)">
+    <rect x="0" y="0" width="86" height="86" rx="43" fill="#E1EEFF"/>
+    <path d="M18 58 A25 25 0 0 1 68 58 Z" fill="url(#dawnGrad)"/>
+    <circle cx="43" cy="54" r="11" fill="url(#sunGrad)"/>
+    <!-- Sinar halus fajar -->
+    <g stroke="#0360D9" stroke-width="3" stroke-linecap="round" opacity="0.85">
+      <line x1="43" y1="16" x2="43" y2="24"/>
+      <line x1="22" y1="26" x2="27" y2="32"/>
+      <line x1="64" y1="26" x2="59" y2="32"/>
+    </g>
+    <!-- Garis cakrawala / halaman terbuka -->
+    <path d="M18 62 Q30 57 43 63 Q56 57 68 62" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M14 66 Q29 60 43 67 Q57 60 72 66" fill="none" stroke="#0360D9" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Teks Wordmark dengan jarak lega -->
+  <text x="110" y="44" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="35" font-weight="800" fill="#0A1A2F" letter-spacing="-0.5">Kuliah</text>
+  <text x="110" y="77" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="35" font-weight="800" fill="#0360D9" letter-spacing="-0.5">Subuh</text>
+  <text x="111" y="98" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3B5B82" letter-spacing="2.6">RUANG AMAN</text>
+</svg>
