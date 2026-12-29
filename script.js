@@ -295,7 +295,7 @@ const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/kuliahsubuh.fest',
   tiktok: 'https://www.tiktok.com/@ruangamanuntukbercerita?_r=1&_t=ZS-9CbOEHYgCAw',
   whatsapp: 'https://wa.me/6285732737061?text=' + encodeURIComponent('Halo Kuliah Subuh, saya ingin bertanya tentang program.'),
-  email: 'mailto:kuliahsubuh11@gmail.com'',
+  email: 'mailto:kuliahsubuh11@gmail.com',
 };
 
 const SOCIAL_LABELS = {
