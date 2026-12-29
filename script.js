@@ -242,10 +242,12 @@ const linkKirimEmail = $('kirimEmail');
 function openRegistrationForm() {
   if (linkKirimEmail) {
     linkKirimEmail.href =
-  'mailto:' + GOOGLE_FORM_CONFIG.emailFallback +
-  '?subject=' + encodeURIComponent('Pendaftaran Kuliah Subuh') +
-  '&body=' + encodeURIComponent(
-    'Halo Kuliah Subuh, saya ingin mendaftar (Peserta / Relawan / Mitra).'
+      'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+      encodeURIComponent(GOOGLE_FORM_CONFIG.emailFallback) +
+      '&su=' +
+      encodeURIComponent('Pendaftaran Kuliah Subuh') +
+      '&body=' +
+      encodeURIComponent('Halo Kuliah Subuh, saya ingin mendaftar (Peserta / Relawan / Mitra).');
   }
 
   if (cardDaftar) {
@@ -295,7 +297,7 @@ const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/kuliahsubuh.fest',
   tiktok: 'https://www.tiktok.com/@ruangamanuntukbercerita?_r=1&_t=ZS-9CbOEHYgCAw',
   whatsapp: 'https://wa.me/6285732737061?text=' + encodeURIComponent('Halo Kuliah Subuh, saya ingin bertanya tentang program.'),
-  email: 'mailto:kuliahsubuh11@gmail.com',
+  email: 'https://mail.google.com/mail/?view=cm&fs=1&to=kuliahsubuh11%40gmail.com',
 };
 
 const SOCIAL_LABELS = {
