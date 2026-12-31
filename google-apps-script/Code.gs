@@ -12,50 +12,51 @@
  * Cara pasang singkat: baca file PANDUAN-GOOGLE-FORM.md
  */
 
-const CONFIG = {
-  EMAIL_TUJUAN: 'info@kuliahsubuh.org', // Ganti jika alamat email tim berbeda
-  NAMA_PENGIRIM: 'Formulir Kuliah Subuh',
+const CONFIG = { // Bikin tempat pengaturan, namanya CONFIG, isinya gak bisa diganti sembarangan
+  EMAIL_TUJUAN: 'cahpboke@gmail.com', // Ganti jika alamat email tim berbeda
+  NAMA_PENGIRIM: 'Formulir Kuliah Subuh',// Nama yang muncul sebagai pengirim email
   KIRIM_BALASAN_PENDAFTAR: true, // Ubah ke false jika tidak ingin mengirim email balasan otomatis
-};
+};// Tutup pengaturan CONFIG
 
 /**
  * Fungsi utama yang dipanggil OTOMATIS oleh Trigger Google Sheets
  * setiap kali ada pengiriman Google Form baru.
  */
-function onFormSubmit(e) {
-  const sheet = e && e.range ? e.range.getSheet() : SpreadsheetApp.getActiveSheet();
-  const namedValues = (e && e.namedValues) ? e.namedValues : ambilBarisTerakhirSebagaiMap_(sheet);
+function onFormSubmit(e) {// Bikin fungsi namanya onFormSubmit, e = data dari form yang masuk
+  const sheet = e && e.range ? e.range.getSheet() : SpreadsheetApp.getActiveSheet();// Ambil sheet tempat data masuk, kalo gak ada ambil sheet aktif
+  const namedValues = (e && e.namedValues) ? e.namedValues : ambilBarisTerakhirSebagaiMap_(sheet);// Ambil semua jawaban form, kalo kosong ambil baris terakhir di Sheets
+
 
   // Cari kolom penting secara fleksibel (tidak sensitif huruf besar/kecil)
-  const peran = cariNilai_(namedValues, ['peran', 'daftar sebagai', 'kategori']) || 'Pendaftar';
-  const nama = cariNilai_(namedValues, ['nama panggilan', 'nama lengkap', 'nama']) || 'Tanpa Nama';
-  const emailPendaftar = cariNilai_(namedValues, ['email', 'alamat email', 'e-mail']);
-  const timestamp = cariNilai_(namedValues, ['timestamp', 'stempel waktu']) || new Date().toLocaleString('id-ID');
+  const peran = cariNilai_(namedValues, ['peran', 'daftar sebagai', 'kategori']) || 'Pendaftar';// Cari peran pendaftar, kalo gak ketemu tulis 'Pendaftar'
+  const nama = cariNilai_(namedValues, ['nama panggilan', 'nama lengkap', 'nama']) || 'Tanpa Nama';// Cari nama pendaftar, kalo gak ada tulis 'Tanpa Nama'
+  const emailPendaftar = cariNilai_(namedValues, ['email', 'alamat email', 'e-mail']);// Cari email pendaftar buat kirim balasan
+  const timestamp = cariNilai_(namedValues, ['timestamp', 'stempel waktu']) || new Date().toLocaleString('id-ID');// Cari waktu daftar, kalo gak ada pake waktu sekarang
 
-  const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();// Ambil link Google Sheets buat ditaro di email
 
   // Susun isi tabel HTML dari semua jawaban Google Form
-  const rowsHtml = Object.keys(namedValues)
-    .map((key) => {
-      const value = Array.isArray(namedValues[key])
-        ? namedValues[key].join(', ')
-        : String(namedValues[key] || '-');
-      return `
-        <tr>
-          <td style="padding:10px 14px;border:1px solid #d4e6ff;background:#f4f9ff;font-weight:600;width:36%;color:#0a1a2f;">
-            ${escapeHtml_(key)}
-          </td>
-          <td style="padding:10px 14px;border:1px solid #d4e6ff;color:#0a1a2f;">
-            ${escapeHtml_(value || '-')}
-          </td>
-        </tr>`;
-    })
-    .join('');
+  const rowsHtml = Object.keys(namedValues)// Ambil semua nama kolom, contoh: Nama, Email, Peran
+    .map((key) => {// Ulangi satu-satu tiap kolom
+      const value = Array.isArray(namedValues[key])// Cek, jawabannya bentuknya daftar / array gak?
+        ? namedValues[key].join(', ')// Kalo array, gabungin pake koma
+        : String(namedValues[key] || '-');// Kalo bukan, jadiin teks, kalo kosong tulis '-'
+      return `// Balikin hasil berupa baris tabel HTML
+        <tr>// Mulai baris tabel
+          <td style="padding:10px 14px;border:1px solid #d4e6ff;background:#f4f9ff;font-weight:600;width:36%;color:#0a1a2f;"> // Kotak kiri tabel, ini buat nama kolom, ada style warna dll
+            ${escapeHtml_(key)}// Isi nama kolomnya, dibersihin dulu biar aman
+          </td>// Tutup kotak kiri
+          <td style="padding:10px 14px;border:1px solid #d4e6ff;color:#0a1a2f;">// Kotak kanan tabel, buat jawaban pendaftar
+            ${escapeHtml_(value || '-')}// Isi jawabannya, kalo kosong tulis '-'
+          </td> // Tutup kotak kanan
+        </tr>`;// Tutup baris tabel
+    }) // Selesai ngulang tiap kolom
+    .join(''); // Gabungin semua baris tabel jadi satu teks panjang
 
-  const htmlBody = `
-    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:620px;margin:0 auto;color:#0a1a2f;">
-      <div style="background:#0360D9;color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0;">
-        <h2 style="margin:0;font-size:20px;">Pendaftaran Baru Kuliah Subuh</h2>
+  const htmlBody = ` // Bikin isi email versi cantik pake HTML
+    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:620px;margin:0 auto;color:#0a1a2f;"> // Kotak utama email, atur font dan lebar
+      <div style="background:#0360D9;color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0;"> // Bagian atas email warna biru
+        <h2 style="margin:0;font-size:20px;">Pendaftaran Baru Kuliah Subuh</h2> // Judul besar di email
         <p style="margin:6px 0 0;opacity:0.9;font-size:14px;">Peran: <strong>${escapeHtml_(peran)}</strong> · ${escapeHtml_(timestamp)}</p>
       </div>
       <div style="padding:20px 24px;border:1px solid #a5ccff;border-top:none;border-radius:0 0 12px 12px;background:#ffffff;">
