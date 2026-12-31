@@ -633,6 +633,19 @@ if (contactForm) {
 /* ---------- Pesan WhatsApp Paket Layanan ----------
    Mengisi pesan paket beserta daftar benefit agar pengunjung tinggal memilih mode sesi.
 ---------------------------------------------------------------- */
+const packageCards = document.querySelectorAll('.package-card');
+
+packageCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    packageCards.forEach((otherCard) => {
+      if (otherCard !== card) {
+        otherCard.classList.remove('is-active');
+      }
+    });
+    card.classList.toggle('is-active');
+  });
+});
+
 const packageInquiryLinks = document.querySelectorAll('.package-inquiry');
 
 packageInquiryLinks.forEach((link) => {
