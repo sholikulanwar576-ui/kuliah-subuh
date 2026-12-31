@@ -349,7 +349,6 @@ function renderTestimonials() {
   if (!grid) return;
 
   grid.innerHTML = '';
-
   TESTIMONIALS.forEach((item, index) => {
     const card = document.createElement('article');
     card.className = 'testimonial-card reveal reveal-up';

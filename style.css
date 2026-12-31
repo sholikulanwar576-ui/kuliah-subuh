@@ -1125,6 +1125,38 @@ h3 {
   border: 1px solid #E7EEF7;
   border-radius: 22px;
   box-shadow: 0 8px 24px rgba(10, 26, 47, 0.06);
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.75s var(--ease-out),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  transition-delay: var(--delay, 0s);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #D4E5F8;
+  box-shadow: 0 16px 34px rgba(10, 26, 47, 0.1);
+}
+
+.testimonial-card .testimonial-avatar,
+.testimonial-card .testimonial-stars,
+.testimonial-card .testimonial-quote {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.testimonial-card:hover .testimonial-avatar {
+  transform: scale(1.06);
+}
+
+.testimonial-card:hover .testimonial-stars {
+  transform: translateX(3px);
+}
+
+.testimonial-card:hover .testimonial-quote {
+  transform: translateY(-2px);
 }
 
 .testimonial-profile {
