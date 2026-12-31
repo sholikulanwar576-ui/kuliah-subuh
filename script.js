@@ -611,7 +611,9 @@ if (contactForm) {
     const body = `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`;
 
     if (contactStatus) {
-      contactStatus.textContent = 'Membuka email dengan pesan yang sudah terisi...';
+      contactStatus.textContent = 'Membuka email kamu...';
+      setTimeout(() => { contactStatus.textContent = ""; }, 4000);
+      window.addEventListener('focus', () => { contactStatus.textContent = ""; }, { once: true });
     }
 
     const emailUrl = isMobileEmailDevice()
