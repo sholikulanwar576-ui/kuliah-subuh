@@ -321,22 +321,22 @@ document.querySelectorAll('[data-open-form]').forEach((button) => {
 ---------------------------------------------------------------- */
 const TESTIMONIALS = [
   {
-    name: 'Nama Peserta 1',
-    role: 'Mahasiswa · Contoh',
+    name: 'Milea Adnan Husein',
+    role: 'Mahasiswa',
     photo: '',
     quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
     rating: 5,
   },
   {
-    name: 'Nama Peserta 2',
-    role: 'Mahasiswa · Contoh',
+    name: 'Anhar Playboy',
+    role: 'Mahasiswa',
     photo: '',
     quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
     rating: 5,
   },
   {
-    name: 'Nama Peserta 3',
-    role: 'Mahasiswa · Contoh',
+    name: 'Eka Jungs',
+    role: 'Mahasiswa',
     photo: '',
     quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
     rating: 5,
