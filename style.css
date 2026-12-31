@@ -110,6 +110,10 @@ h3 {
   background: var(--white);
 }
 
+.section-gray {
+  background: #F1F4F7;
+}
+
 .section-blue {
   background: var(--primary-soft);
 }
