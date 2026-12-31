@@ -759,6 +759,212 @@ h3 {
   font-size: 16px;
 }
 
+/* ---------- Paket Layanan ---------- */
+.package-demo-note {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.package-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  background: var(--white);
+  border: 1.5px solid #D9E6F5;
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(3, 96, 217, 0.42);
+  box-shadow: 0 20px 44px rgba(3, 96, 217, 0.16);
+}
+
+.package-card::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -70%;
+  width: 48%;
+  height: 190%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  transform: rotate(18deg);
+  pointer-events: none;
+  transition: left 0.75s var(--ease-out);
+}
+
+.package-card:hover::after {
+  left: 125%;
+}
+
+.package-card-featured {
+  border: 2px solid var(--primary);
+  box-shadow: 0 16px 36px rgba(3, 96, 217, 0.14);
+}
+
+.package-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: #FFE8B5;
+  color: #745100;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  animation: packageBadgeFloat 2.8s ease-in-out infinite;
+}
+
+.package-card h3 {
+  padding-right: 84px;
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 21px;
+}
+
+.package-summary {
+  min-height: 48px;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.package-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.package-prices div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid #D8E7F8;
+  border-radius: 14px;
+  background: #F7FBFF;
+}
+
+.package-prices span {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.package-prices strong {
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.package-prices small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.package-features {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.package-features li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.55;
+  transition: transform 0.25s var(--ease-out), color 0.25s ease;
+}
+
+.package-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.package-card:hover .package-features li {
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
+.package-card:hover .package-features li:nth-child(2) {
+  transition-delay: 0.03s;
+}
+
+.package-card:hover .package-features li:nth-child(3) {
+  transition-delay: 0.06s;
+}
+
+.package-card:hover .package-features li:nth-child(4) {
+  transition-delay: 0.09s;
+}
+
+.package-card:hover .package-features li:nth-child(5) {
+  transition-delay: 0.12s;
+}
+
+.package-card:hover .package-features li:nth-child(6) {
+  transition-delay: 0.15s;
+}
+
+.package-inquiry {
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.package-card:hover .package-inquiry {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(3, 96, 217, 0.22);
+}
+
+@keyframes packageBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-card,
+  .package-card::after,
+  .package-features li,
+  .package-inquiry,
+  .package-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.package-card .btn {
+  margin-top: auto;
+}
+
 /* ---------- Grid & Kartu ---------- */
 /* Grid mengatur jumlah kolom; modifier bordered/solid memberi variasi tampilan kartu yang sama. */
 .card-grid {
@@ -2606,6 +2812,14 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .package-card:last-child {
+    grid-column: 1 / -1;
+  }
+
   .testimonial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2661,6 +2875,18 @@ h3 {
 @media (max-width: 768px) {
   .container {
     padding: 0 20px;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card:last-child {
+    grid-column: auto;
+  }
+
+  .package-card {
+    padding: 24px;
   }
 
   .section {

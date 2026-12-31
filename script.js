@@ -629,3 +629,33 @@ if (contactForm) {
     emailLink.remove();
   });
 }
+
+/* ---------- Pesan WhatsApp Paket Layanan ----------
+   Mengisi pesan paket beserta daftar benefit agar pengunjung tinggal memilih mode sesi.
+---------------------------------------------------------------- */
+const packageInquiryLinks = document.querySelectorAll('.package-inquiry');
+
+packageInquiryLinks.forEach((link) => {
+  const packageCard = link.closest('.package-card');
+  const packageName = link.dataset.package || 'Paket Kuliah Subuh';
+  const benefitItems = packageCard
+    ? Array.from(packageCard.querySelectorAll('.package-features li'))
+        .map((item) => item.textContent.trim())
+    : [];
+
+  const inquiryMessage = [
+    'Halo Kuliah Subuh, saya tertarik dengan paket berikut:',
+    '',
+    `Paket: ${packageName}`,
+    'Mode sesi: [ ] Online  [ ] Offline',
+    '',
+    'Benefit paket:',
+    ...benefitItems.map((benefit) => `- ${benefit}`),
+    '',
+    'Mohon bantu info ketersediaan jadwal dan langkah berikutnya. Terima kasih.'
+  ].join('\n');
+
+  link.href =
+    'https://wa.me/6285732737061?text=' +
+    encodeURIComponent(inquiryMessage);
+});
