@@ -315,6 +315,99 @@ document.querySelectorAll('[data-open-form]').forEach((button) => {
   button.addEventListener('click', openRegistrationForm);
 });
 
+/* ---------- Testimoni yang Dapat Diedit ----------
+   Tambahkan, hapus, atau ubah objek di array TESTIMONIALS.
+   Setiap objek berisi nama, jabatan, foto, kutipan, dan jumlah bintang.
+---------------------------------------------------------------- */
+const TESTIMONIALS = [
+  {
+    name: 'Nama Peserta 1',
+    role: 'Mahasiswa · Contoh',
+    photo: '',
+    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    rating: 5,
+  },
+  {
+    name: 'Nama Peserta 2',
+    role: 'Mahasiswa · Contoh',
+    photo: '',
+    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    rating: 5,
+  },
+  {
+    name: 'Nama Peserta 3',
+    role: 'Mahasiswa · Contoh',
+    photo: '',
+    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    rating: 5,
+  },
+];
+
+// Membuat kartu testimoni dari data array agar tampilan tidak perlu ditulis ulang satu per satu di HTML.
+function renderTestimonials() {
+  const grid = $('testimonialGrid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  TESTIMONIALS.forEach((item, index) => {
+    const card = document.createElement('article');
+    card.className = 'testimonial-card reveal reveal-up';
+    card.style.setProperty('--delay', `${0.08 + index * 0.1}s`);
+
+    const profile = document.createElement('div');
+    profile.className = 'testimonial-profile';
+
+    // Gunakan foto nyata jika tersedia; jika kosong, tampilkan avatar inisial agar tidak memakai foto orang lain.
+    const avatar = document.createElement(item.photo ? 'img' : 'div');
+    avatar.className = 'testimonial-avatar';
+    if (item.photo) {
+      avatar.src = item.photo;
+      avatar.alt = item.name;
+      avatar.loading = 'lazy';
+    } else {
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = item.name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0] ? part[0].toUpperCase() : '')
+        .join('');
+    }
+
+    const identity = document.createElement('div');
+    const name = document.createElement('h3');
+    name.className = 'testimonial-name';
+    name.textContent = item.name;
+    const role = document.createElement('p');
+    role.className = 'testimonial-role';
+    role.textContent = item.role;
+    identity.append(name, role);
+    profile.append(avatar, identity);
+
+    const stars = document.createElement('div');
+    stars.className = 'testimonial-stars';
+    stars.setAttribute('aria-label', `Rating ${item.rating} dari 5 bintang`);
+    stars.textContent = '★'.repeat(Math.max(0, Math.min(5, item.rating)));
+
+    const quote = document.createElement('blockquote');
+    quote.className = 'testimonial-quote';
+    quote.textContent = `“${item.quote}”`;
+
+    card.append(profile, stars, quote);
+    grid.appendChild(card);
+  });
+
+  // Elemen baru harus dimasukkan ke observer agar animasi muncul saat digulir.
+  if (typeof revealObserver !== 'undefined' && !prefersReducedMotion) {
+    grid.querySelectorAll('.reveal').forEach((item) => revealObserver.observe(item));
+  } else {
+    grid.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
+  }
+}
+
+renderTestimonials();
+
 /* ---------- 8. Konfigurasi Link Media Sosial (IG, TikTok, WA, Email) ----------
    Cukup ganti link di bawah ini saat akun Instagram, TikTok, dan WhatsApp sudah siap.
    Setiap klik pada ikon di footer otomatis diarahkan ke platform masing-masing.
@@ -374,11 +467,14 @@ document.querySelectorAll('[data-social]').forEach((anchor) => {
   });
 });
 
-/* ---------- 9. Carousel Interaktif & Modal Detail Tim Kami ---------- */
-// Kunci profil harus sama dengan nilai data-member pada masing-masing kartu anggota tim.
+/* ---------- 9. Modal Detail Tim Kami ----------
+   Kunci profil harus sama dengan nilai data-member pada kartu anggota tim.
+   Bagian carousel lama dihapus karena HTML menggunakan grid statis dan kontrolnya tidak aktif.
+---------------------------------------------------------------- */
 const TEAM_PROFILES = {
   anisa: {
     name: 'Anisa Junia Lestari',
+    nim: '260201...',
     badge: 'Ketua · Juru Bicara & Riset Data',
     badgeClass: 'pill-sky',
     role: 'Ketua, Juru Bicara & Riset Data',
@@ -388,6 +484,7 @@ const TEAM_PROFILES = {
   },
   sholikul: {
     name: 'Sholikul Anwar',
+    nim: '260201036',
     badge: 'Konselor · Koordinator & Desainer',
     badgeClass: 'pill-mint',
     role: 'Konselor Sebaya, Koordinator & Desainer',
@@ -397,6 +494,7 @@ const TEAM_PROFILES = {
   },
   rosikhul: {
     name: 'Rosikhul’ulum',
+    nim: '260201...',
     badge: 'Kemitraan & Keuangan · Penyusun Isi',
     badgeClass: 'pill-indigo',
     role: 'Kemitraan, Keuangan & Penyusun Isi',
@@ -406,6 +504,7 @@ const TEAM_PROFILES = {
   },
   irfanio: {
     name: 'Irfanio Nizar P',
+    nim: '2602010..',
     badge: 'Sekretaris · Koordinator & Desainer',
     badgeClass: 'pill-aqua',
     role: 'Sekretaris, Koordinator & Desainer',
@@ -415,6 +514,7 @@ const TEAM_PROFILES = {
   },
   nopita: {
     name: 'Nopita',
+    nim: '2602010.....',
     badge: 'Humas & Edukasi · Riset Data',
     badgeClass: 'pill-sky',
     role: 'Humas, Edukasi & Riset Data',
@@ -433,9 +533,6 @@ const TEAM_PROFILES = {
   },
 };
 
-const teamTrack = $('teamTrack');
-const teamPrev = $('teamPrev');
-const teamNext = $('teamNext');
 const teamModal = $('teamModal');
 const teamModalBackdrop = $('teamModalBackdrop');
 const teamModalClose = $('teamModalClose');
@@ -446,61 +543,7 @@ const modalRole = $('modalRole');
 const modalDesc = $('modalDesc');
 const modalTags = $('modalTags');
 
-if (teamTrack && teamPrev && teamNext) {
-  // Geser satu kartu per klik dan nonaktifkan tombol jika sudah sampai ujung daftar.
-  const getScrollStep = () => {
-    const firstCard = teamTrack.querySelector('.team-slide-card');
-    return firstCard ? firstCard.offsetWidth + 22 : 312;
-  };
-
-  const updateCarouselButtons = () => {
-    teamPrev.disabled = teamTrack.scrollLeft <= 4;
-    teamNext.disabled =
-      teamTrack.scrollLeft + teamTrack.clientWidth >= teamTrack.scrollWidth - 4;
-  };
-
-  teamPrev.addEventListener('click', () => {
-    teamTrack.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
-  });
-
-  teamNext.addEventListener('click', () => {
-    teamTrack.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
-  });
-
-  teamTrack.addEventListener('scroll', updateCarouselButtons, { passive: true });
-  window.addEventListener('resize', updateCarouselButtons);
-  updateCarouselButtons();
-
-  // Dukungan drag-to-scroll menggunakan mouse di desktop
-  let isDragging = false;
-  let startX = 0;
-  let scrollStart = 0;
-  let draggedDistance = 0;
-
-  teamTrack.addEventListener('mousedown', (event) => {
-    isDragging = true;
-    draggedDistance = 0;
-    startX = event.pageX;
-    scrollStart = teamTrack.scrollLeft;
-    teamTrack.classList.add('is-dragging');
-  });
-
-  window.addEventListener('mousemove', (event) => {
-    if (!isDragging) return;
-    const dx = event.pageX - startX;
-    draggedDistance = Math.abs(dx);
-    teamTrack.scrollLeft = scrollStart - dx;
-  });
-
-  window.addEventListener('mouseup', () => {
-    isDragging = false;
-    teamTrack.classList.remove('is-dragging');
-  });
-
-  // Simpan helper agar click tidak membuka modal saat user hanya menggeser
-  teamTrack._wasDragged = () => draggedDistance > 8;
-}
-
+// Mengisi data modal tim dari objek TEAM_PROFILES dan menampilkannya.
 function openTeamModal(memberKey) {
   // Isi dialog dari data profil, lalu tampilkan dan pindahkan fokus ke tombol tutup.
   const data = TEAM_PROFILES[memberKey];
@@ -511,7 +554,10 @@ function openTeamModal(memberKey) {
   modalBadge.textContent = data.badge;
   modalBadge.className = `slide-role ${data.badgeClass}`;
   modalName.textContent = data.name;
-  modalRole.textContent = data.role;
+  // Mitra psikolog tidak memiliki NIM, jadi bagian NIM hanya ditampilkan untuk anggota mahasiswa.
+  modalRole.textContent = data.nim
+    ? `${data.role} · NIM: ${data.nim}`
+    : data.role;
   modalDesc.textContent = data.desc;
   modalTags.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join('');
 
@@ -529,7 +575,6 @@ function closeTeamModal() {
 
 document.querySelectorAll('.team-slide-card[data-member]').forEach((card) => {
   card.addEventListener('click', () => {
-    if (teamTrack && teamTrack._wasDragged && teamTrack._wasDragged()) return;
     openTeamModal(card.dataset.member);
   });
 
@@ -549,3 +594,30 @@ document.addEventListener('keydown', (event) => {
     closeTeamModal();
   }
 });
+
+/* ---------- Formulir Kontak Singkat ----------
+   Menyusun pesan dari input lalu membuka aplikasi email; tidak menyimpan data di website.
+---------------------------------------------------------------- */
+const contactForm = $('contactForm');
+const contactStatus = $('contactStatus');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = $('contactName').value.trim();
+    const email = $('contactEmail').value.trim();
+    const message = $('contactMessage').value.trim();
+    const subject = encodeURIComponent(`Pesan Kontak Kuliah Subuh dari ${name}`);
+    const body = encodeURIComponent(
+      `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`
+    );
+
+    if (contactStatus) {
+      contactStatus.textContent = 'Membuka aplikasi email dengan pesan yang sudah terisi...';
+    }
+
+    window.location.href =
+      `mailto:kuliahsubuh11@gmail.com?subject=${subject}&body=${body}`;
+  });
+}

@@ -69,7 +69,7 @@
         <div class="hero-content">
           <span class="hero-badge hero-anim" style="--delay: 0.05s">
             <span class="badge-dot" aria-hidden="true"></span>
-            Dukungan Teman Sebaya Mahasiswa
+            Sistem Informasi · Manajemen Organisasi
           </span>
           <h1 class="hero-title hero-anim" style="--delay: 0.15s">
             Ruang Aman untuk <span class="highlight">Bercerita</span> dan Tumbuh
@@ -130,6 +130,7 @@
          
           <h2>Kenapa Kuliah Subuh?</h2>
           <p class="problem-intro">Ruang dukungan yang aman dapat membantu mahasiswa memulai hari dengan lebih tenang dan tahu ke mana mencari bantuan.</p>
+          <p class="problem-prompt">Apakah kamu pernah merasa membutuhkan ruang aman untuk didengar, tetapi tidak tahu ke mana harus mencari bantuan?</p>
         </div>
 
         <div class="card-grid card-grid-3">
@@ -192,7 +193,7 @@
             <img src="assets/program-circle.jpg" alt="Suasana lingkaran bercerita teman sebaya yang hangat dan suportif" loading="lazy">
           </div>
           <div class="feature-banner-content">
-            <span class="feature-eyebrow">Bimbingan Teman Sebaya</span>
+            <span class="feature-eyebrow">Layanan Utama · Kuliah Subuh Pagi Teman Sebaya</span>
             <h3>Didengar Tanpa Menghakimi</h3>
             <p>Setiap sesi dirancang santai seperti ngobrol pagi bersama teman sendiri—ada kajian ringan, ruang berbagi cerita secara sukarela, hingga pendampingan lanjutan ke mitra psikolog saat kamu butuh dukungan lebih.</p>
           </div>
@@ -256,22 +257,92 @@
 
         <div class="timeline-grid">
           <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.08s">
-            <span class="step-badge">1</span>
-            <h3>1. Sesi pagi</h3>
-            <p>Kajian dan kelompok kecil. [Hari, jam, dan lokasi]</p>
+            <span class="step-icon" aria-hidden="true">☀</span>
+            <h3>Sesi pagi</h3>
+            <p>Kajian dan kelompok kecil. Minggu, 05:00, Institut Teknologi dan Bisnis Tuban]</p>
           </article>
 
           <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.2s">
-            <span class="step-badge">2</span>
-            <h3>2. Konseling sebaya</h3>
+            <span class="step-icon" aria-hidden="true">♡</span>
+            <h3>Konseling sebaya</h3>
             <p>Untuk peserta yang membutuhkan.</p>
           </article>
 
           <article class="card card-bordered timeline-card reveal reveal-up" style="--delay: 0.32s">
-            <span class="step-badge">3</span>
-            <h3>3. Tindak lanjut</h3>
+            <span class="step-icon" aria-hidden="true">↗</span>
+            <h3>Tindak lanjut</h3>
             <p>Pendampingan lanjutan dan rujukan profesional bila diperlukan.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni diisi otomatis dari array TESTIMONIALS pada script.js agar teks, foto, jabatan, dan rating mudah diubah. -->
+    <section id="testimoni" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <h2>Testimoni Peserta</h2>
+          <p class="section-subtitle">Contoh konten sementara; ganti seluruh data pada array TESTIMONIALS sebelum halaman dipublikasikan.</p>
+        </div>
+
+        <div id="testimonialGrid" class="testimonial-grid" aria-live="polite">
+          <!-- Kartu testimoni dibuat oleh JavaScript dari data yang dapat diedit. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabel membandingkan Kuliah Subuh dengan layanan umum dan psikolog; perbedaan ditandai dengan checklist. -->
+    <section id="keunggulan" class="section section-blue">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <h2>Keunggulan Komparatif</h2>
+          <p class="section-subtitle">Perbandingan ringkas agar pengunjung memahami peran setiap jenis layanan.</p>
+        </div>
+
+        <div class="comparison-table-wrap reveal reveal-up" tabindex="0" aria-label="Tabel perbandingan layanan">
+          <table class="comparison-table">
+            <caption>Perbandingan Kuliah Subuh dengan layanan pendampingan lain</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kriteria</th>
+                <th scope="col" class="comparison-highlight">Kuliah Subuh</th>
+                <th scope="col">Komunitas Umum</th>
+                <th scope="col">Psikolog Klinis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ruang berbagi teman sebaya</th>
+                <td class="comparison-highlight"><span class="comparison-check" aria-label="Ya">✓</span></td>
+                <td><span class="comparison-check" aria-label="Ya">✓</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak selalu">✕</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Kajian &amp; refleksi pagi</th>
+                <td class="comparison-highlight"><span class="comparison-check" aria-label="Ya">✓</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak selalu">✕</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak selalu">✕</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Pendampingan sukarela</th>
+                <td class="comparison-highlight"><span class="comparison-check" aria-label="Ya">✓</span></td>
+                <td><span class="comparison-check" aria-label="Bergantung">✓</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak">✕</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Rujukan profesional</th>
+                <td class="comparison-highlight"><span class="comparison-check" aria-label="Ya">✓</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak selalu">✕</span></td>
+                <td><span class="comparison-check" aria-label="Ya">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Asesmen &amp; diagnosis klinis</th>
+                <td class="comparison-highlight"><span class="comparison-cross" aria-label="Tidak">✕</span></td>
+                <td><span class="comparison-cross" aria-label="Tidak">✕</span></td>
+                <td><span class="comparison-check" aria-label="Ya">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -367,6 +438,7 @@
             <div class="slide-meta">
               <span class="slide-role pill-sky">Ketua · Juru Bicara &amp; Riset Data</span>
               <h3>Anisa Junia Lestari</h3>
+              <p class="team-nim">NIM: 2602010....</p>
             </div>
           </article>
 
@@ -378,6 +450,7 @@
             <div class="slide-meta">
               <span class="slide-role pill-mint">Konselor · Koordinator &amp; Desainer</span>
               <h3>Sholikul Anwar</h3>
+              <p class="team-nim">NIM: 260201036</p>
             </div>
           </article>
 
@@ -389,6 +462,7 @@
             <div class="slide-meta">
               <span class="slide-role pill-indigo">Kemitraan &amp; Keuangan · Penyusun Isi</span>
               <h3>Rosikhul’ulum</h3>
+              <p class="team-nim">NIM: 2602010...</p>
             </div>
           </article>
 
@@ -400,6 +474,7 @@
             <div class="slide-meta">
               <span class="slide-role pill-aqua">Sekretaris · Koordinator &amp; Desainer</span>
               <h3>Irfanio Nizar P</h3>
+              <p class="team-nim">NIM: 2602010..</p>
             </div>
           </article>
 
@@ -411,6 +486,7 @@
             <div class="slide-meta">
               <span class="slide-role pill-sky">Humas &amp; Edukasi · Riset Data</span>
               <h3>Nopita</h3>
+              <p class="team-nim">NIM: 2602010...</p>
             </div>
           </article>
 
@@ -555,6 +631,7 @@
           
           <h2>Kita Semua Punya Peran</h2>
           <p class="cta-subtitle">Bergabung sebagai relawan, peserta, atau mitra pendukung.</p>
+          <p class="cta-bonus"><strong>Bonus kegiatan:</strong> materi refleksi pagi dan akses rujukan ke mitra profesional bila dibutuhkan.</p>
 
           <div class="cta-photo-card">
             <img src="assets/komunitas-gabung.jpg" alt="Tim dan relawan mahasiswa Kuliah Subuh menyambut dengan hangat" loading="lazy">
@@ -601,6 +678,55 @@
         </div>
       </div>
     </section>
+
+    <!-- Kontak singkat: alamat/peta membantu pengunjung menemukan lokasi, sedangkan form membuka email dengan isi pesan. -->
+    <section id="kontak" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <h2>Kontak &amp; Lokasi</h2>
+          <p class="section-subtitle">Hubungi tim atau lihat lokasi kegiatan Kuliah Subuh.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-details reveal reveal-left">
+            <h3>Alamat kegiatan</h3>
+            <p>Institut Teknologi dan Bisnis Tuban</p>
+            <p class="contact-address-note">Alamat lengkap kampus belum dilengkapi. Ganti teks ini dengan alamat resmi sebelum dipublikasikan.</p>
+
+            <div class="contact-methods">
+              <a href="https://wa.me/6285732737061" target="_blank" rel="noopener noreferrer">WhatsApp: +62 857-3273-7061</a>
+              <a href="mailto:kuliahsubuh11@gmail.com">Email: kuliahsubuh11@gmail.com</a>
+            </div>
+
+            <div class="contact-map">
+              <iframe
+                title="Peta pencarian Institut Teknologi dan Bisnis Tuban"
+                src="https://www.google.com/maps?q=Institut%20Teknologi%20dan%20Bisnis%20Tuban&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form reveal reveal-right">
+            <h3>Kirim Pesan Singkat</h3>
+            <p>Formulir akan membuka aplikasi email dengan pesan yang sudah terisi.</p>
+
+            <label for="contactName">Nama</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" required>
+
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+
+            <label for="contactMessage">Pesan</label>
+            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+
+            <button class="btn btn-primary btn-block" type="submit">Kirim lewat Email</button>
+            <p id="contactStatus" class="contact-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer berisi identitas, tautan navigasi, media sosial, kontak, dan bantuan darurat. -->
@@ -633,7 +759,8 @@
               <span>TikTok</span>
             </a>
 
-            <a href="https://wa.me/628573273" data-social="whatsapp" class="social-pill social-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kuliah Subuh" title="WhatsApp Kuliah Subuh">
+            <!-- Nomor WhatsApp disamakan dengan konfigurasi pada script.js agar tidak ada dua nilai berbeda. -->
+            <a href="https://wa.me/6285732737061" data-social="whatsapp" class="social-pill social-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kuliah Subuh" title="WhatsApp Kuliah Subuh">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.95L.06 24l6.33-1.66a11.85 11.85 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.89a11.8 11.8 0 0 0-3.43-8.41ZM12.06 21.77h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.23c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
               </svg>
@@ -659,7 +786,10 @@
             <li><a href="#program">Program &amp; Solusi</a></li>
             <li><a href="#alur">Alur Kegiatan</a></li>
             <li><a href="#tim">Tim Kami</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
             <li><a href="#faq">Pertanyaan Umum</a></li>
+            <li><a href="#kontak">Kontak &amp; Lokasi</a></li>
           </ul>
         </div>
 
@@ -685,7 +815,7 @@
             </li>
             <li>
               <span class="contact-label">Sesi Rutin</span>
-              <span>[Minggu, 08:00, Institut teknologi dan Bisnis Tuban]</span>
+              <span>Minggu, 08:00, Institut teknologi dan Bisnis Tuban</span>
             </li>
           </ul>
 
