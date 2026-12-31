@@ -324,21 +324,21 @@ const TESTIMONIALS = [
     name: 'Milea Adnan Husein',
     role: 'Mahasiswa',
     photo: '',
-    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    quote: 'Jujurly awalnya skeptis, tapi ternyata se-nyaman itu?? Vibes-nya no judge, aku auto spill semua 😭🤍.',
     rating: 5,
   },
   {
     name: 'Anhar Playboy',
     role: 'Mahasiswa',
     photo: '',
-    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    quote: 'Datang bawa overthinking, pulang bawa lega. Worth it banget! 😎',
     rating: 5,
   },
   {
     name: 'Eka Jungs',
     role: 'Mahasiswa',
     photo: '',
-    quote: 'Contoh kutipan testimoni. Ganti teks ini dengan pengalaman nyata peserta sebelum halaman dipublikasikan.',
+    quote: 'Green flag banget sih ini. Didengerin tanpa di- ah gitu doang, definisi safe space yang real no fake fake 🫶✨.',
     rating: 5,
   },
 ];
@@ -414,7 +414,7 @@ renderTestimonials();
 ------------------------------------------------------------------------------- */
 // Kunci objek harus sama dengan nilai data-social pada tautan di footer.
 const SOCIAL_LINKS = {
-  instagram: 'https://instagram.com/kuliahsubuh.fest',
+  instagram: 'https://www.instagram.com/kuliahsubuh.id?lqvp=MXRsZ3kycGd3MDNy',
   tiktok: 'https://www.tiktok.com/@ruangamanuntukbercerita?_r=1&_t=ZS-9CbOEHYgCAw',
   whatsapp: 'https://wa.me/6285732737061?text=' + encodeURIComponent('Halo Kuliah Subuh, saya ingin bertanya tentang program.'),
   email: getEmailUrl(),
