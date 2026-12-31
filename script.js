@@ -607,16 +607,23 @@ if (contactForm) {
     const name = $('contactName').value.trim();
     const email = $('contactEmail').value.trim();
     const message = $('contactMessage').value.trim();
-    const subject = encodeURIComponent(`Pesan Kontak Kuliah Subuh dari ${name}`);
-    const body = encodeURIComponent(
-      `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`
-    );
+    const subject = `Pesan Kontak Kuliah Subuh dari ${name}`;
+    const body = `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`;
 
     if (contactStatus) {
-      contactStatus.textContent = 'Membuka aplikasi email dengan pesan yang sudah terisi...';
+      contactStatus.textContent = 'Membuka email dengan pesan yang sudah terisi...';
     }
 
-    window.location.href =
-      `mailto:kuliahsubuh11@gmail.com?subject=${subject}&body=${body}`;
+    const emailUrl = isMobileEmailDevice()
+      ? `mailto:${GOOGLE_FORM_CONFIG.emailFallback}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(GOOGLE_FORM_CONFIG.emailFallback)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const emailLink = document.createElement('a');
+    emailLink.href = emailUrl;
+    emailLink.target = '_blank';
+    emailLink.rel = 'noopener noreferrer';
+    document.body.appendChild(emailLink);
+    emailLink.click();
+    emailLink.remove();
   });
 }
